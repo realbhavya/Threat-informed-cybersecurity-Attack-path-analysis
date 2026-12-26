@@ -19,6 +19,7 @@ It loads your inventory and scan findings into Neo4j alongside public threat int
 
 ## Contents
 
+- [Demo](#demo)
 - [What it looks like](#what-it-looks-like)
 - [Everything it does](#everything-it-does)
 - [Quick start](#quick-start)
@@ -33,6 +34,12 @@ It loads your inventory and scan findings into Neo4j alongside public threat int
 - [Known limits / not built yet](#known-limits--not-built-yet)
 
 ---
+
+## Demo
+
+![Walkthrough: Overview, Attack paths, a hop-by-hop replay, Worklist, Chokepoints and the Fix plan](docs/screenshots/demo.gif)
+
+*Overview → Attack paths → Replay (step by step) → Worklist → Chokepoints → Fix plan, all on the demo environment, no footage sped up or staged.*
 
 ## What it looks like
 
