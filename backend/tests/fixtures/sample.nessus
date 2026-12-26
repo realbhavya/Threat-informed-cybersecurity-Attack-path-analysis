@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<!-- Minimal hand-written file in Nessus v2 format, for parser tests only. -->
+<NessusClientData_v2>
+  <Report name="test">
+    <ReportHost name="10.0.1.10">
+      <HostProperties>
+        <tag name="host-ip">10.0.1.10</tag>
+        <tag name="host-fqdn">web-01.corp.example</tag>
+      </HostProperties>
+      <ReportItem port="443" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner"/>
+      <ReportItem port="8983" svc_name="www" protocol="tcp" severity="4" pluginID="156032" pluginName="Apache Solr Log4Shell">
+        <solution>Upgrade log4j to 2.17.1 or later.</solution>
+        <cve>CVE-2021-44228</cve>
+        <cve>CVE-2021-45046</cve>
+      </ReportItem>
+      <ReportItem port="0" svc_name="general" protocol="tcp" severity="3" pluginID="200000" pluginName="OpenSSL package check">
+        <cve>CVE-2022-0778</cve>
+      </ReportItem>
+    </ReportHost>
+  </Report>
+</NessusClientData_v2>

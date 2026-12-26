@@ -1,0 +1,45 @@
+# Demo environment: a three-tier app. Each asset's `image` is a real, deliberately vulnerable
+# container image scanned with Trivy (demo/scans/*.json), so every CVE in the demo is a real finding.
+zones: [dmz, app, data]
+
+# Which zone can open connections to which, on which ports ("*" = any).
+# Assets inside one zone can reach each other on any port.
+reachability:
+  - { from: internet, to: dmz, ports: [8983] }
+  - { from: dmz, to: app, ports: [8080] }
+  - { from: app, to: data, ports: [5432] }
+
+assets:
+  - id: search-solr
+    zone: dmz
+    ip: 10.0.1.10
+    hostname: search.corp.example
+    image: vulhub/solr:8.11.0
+    criticality: 3
+    os: linux
+    owner: web-platform
+    services: [{ port: 8983, name: solr-http }]
+  - id: orders-api
+    zone: app
+    ip: 10.0.2.20
+    hostname: orders.corp.example
+    image: vulhub/spring-webmvc:5.3.17
+    criticality: 4
+    os: linux
+    owner: orders-team
+    services: [{ port: 8080, name: http }]
+  - id: db-prod
+    zone: data
+    ip: 10.0.3.30
+    hostname: db.corp.example
+    image: vulhub/postgres:10.7
+    criticality: 5
+    crown_jewel: true
+    os: linux
+    owner: payments-team
+    services: [{ port: 5432, name: postgresql }]
+
+# Controls already in place: NIST 800-53 ids, ATT&CK mitigation ids (M####) or D3FEND ids (D3-...).
+implemented_controls: [AC-2, IA-2]
+# Optional moves that are not CVEs, e.g. moves: [{ from: orders-api, to: db-prod, how: password in config, likelihood: 0.8 }]
+# Optional: `controls: [SC-7]` on an asset protects only that asset; `control_strength: { SC-7: 0.6 }` sets its cut (default 0.3).

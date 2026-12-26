@@ -1,0 +1,43 @@
+# Blocks a pull request whose container image would open attack routes to crown jewels.
+# Setup: repository variable GATE_ASSET (the asset id this image runs as, from assets.yaml),
+# secrets GATE_API (platform URL reachable from the runner) and GATE_API_KEY.
+# The platform usually runs inside your network: use a self-hosted runner, or expose the API behind auth.
+name: Attack-path gate
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: candidate:${{ github.sha }}
+      # Pin Trivy to a version you have verified (ideally by digest): scanners are a supply-chain target.
+      TRIVY_IMAGE: ${{ vars.TRIVY_IMAGE || 'aquasec/trivy:0.58.1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t "$IMAGE" .
+      - name: Scan it
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/out" "$TRIVY_IMAGE" \
+            image --quiet --format json --output /out/trivy.json "$IMAGE"
+      - name: Ask the platform
+        id: gate
+        env:
+          GATE_API: ${{ secrets.GATE_API }}
+          GATE_API_KEY: ${{ secrets.GATE_API_KEY }}
+        run: |
+          set +e
+          sh scripts/gate.sh trivy.json "${{ vars.GATE_ASSET }}"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Comment on the pull request
+        if: always() && hashFiles('gate-comment.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body-file gate-comment.md --edit-last --create-if-none
+      - name: Fail on a failed gate
+        if: steps.gate.outputs.code != '0'
+        run: exit 1

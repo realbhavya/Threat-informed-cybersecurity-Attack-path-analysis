@@ -1,0 +1,8 @@
+libapr1
+libc-bin
+libc6
+libgcc-s1
+libssl1.1
+libstdc++6
+libuuid1
+zlib1g

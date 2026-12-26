@@ -1,0 +1,6 @@
+libc-bin
+libc6
+libgcc1
+libstdc++6
+openjdk-8-jre-headless
+zlib1g
