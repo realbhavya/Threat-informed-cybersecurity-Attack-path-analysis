@@ -37,9 +37,9 @@ It loads your inventory and scan findings into Neo4j alongside public threat int
 
 ## Demo
 
-![Live screen recording: Overview, Attack paths, a hop-by-hop replay, Worklist, Chokepoints and the Fix plan](docs/screenshots/demo.gif)
+![Live screen recording of the app's features in use: search, the What-if simulator, an advisory check and the fix plan](docs/screenshots/demo.gif)
 
-*A live screen recording on the demo environment — real cursor and clicks, nothing sped up: Overview → Attack paths → a step-by-step Replay → Worklist → Chokepoints → the Fix plan.*
+*Real features in use (live recording, nothing sped up): searching for an asset · the **What-if simulator** dropping exposure from 14.7% to 2.0% and turning a crown jewel unreachable as fixes toggle · an **advisory check** finding which assets a pasted Log4Shell alert affects · the **fix plan** computing the risk-per-hour remediation order.*
 
 ## What it looks like
 
