@@ -37,9 +37,9 @@ It loads your inventory and scan findings into Neo4j alongside public threat int
 
 ## Demo
 
-![Walkthrough: Overview, Attack paths, a hop-by-hop replay, Worklist, Chokepoints and the Fix plan](docs/screenshots/demo.gif)
+![Live screen recording: Overview, Attack paths, a hop-by-hop replay, Worklist, Chokepoints and the Fix plan](docs/screenshots/demo.gif)
 
-*Overview → Attack paths → Replay (step by step) → Worklist → Chokepoints → Fix plan, all on the demo environment, no footage sped up or staged.*
+*A live screen recording on the demo environment — real cursor and clicks, nothing sped up: Overview → Attack paths → a step-by-step Replay → Worklist → Chokepoints → the Fix plan.*
 
 ## What it looks like
 
