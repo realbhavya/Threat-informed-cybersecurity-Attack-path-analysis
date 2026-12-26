@@ -255,7 +255,7 @@ docker compose exec api pytest -q
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE) — free for personal, educational, research, nonprofit and government use. Commercial use needs the author's permission.
+[Personal Use Only License 1.0](LICENSE) (adapted from PolyForm Noncommercial 1.0.0) — free only for a private individual's own personal use (research, study, hobby). Any use by or on behalf of an organization — commercial, government, nonprofit, educational or otherwise — needs the author's permission.
 
 ---
 

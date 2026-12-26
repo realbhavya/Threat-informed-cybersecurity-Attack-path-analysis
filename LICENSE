@@ -1,8 +1,14 @@
-# PolyForm Noncommercial License 1.0.0
-
-<https://polyformproject.org/licenses/noncommercial/1.0.0>
+# Personal Use Only License 1.0
 
 Copyright (c) 2026 realbhavya
+
+Adapted from the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
+(itself licensed under CC BY-SA 4.0, which permits this kind of modification), narrowed as follows: under
+PolyForm Noncommercial, any noncommercial use by anyone — including a government body, charity, school or
+other organization — is automatically permitted. Under these terms it is not: only a private individual's own
+personal use is free without asking. Any use by, through, or on behalf of an organization of any kind —
+commercial, government, nonprofit, educational or otherwise — requires the licensor's prior written
+permission, whether or not that use is commercial.
 
 ## Acceptance
 
@@ -51,26 +57,22 @@ The licensor grants you a patent license for the software that
 covers patent claims the licensor can license, or becomes able
 to license, that you would infringe by using the software.
 
-## Noncommercial Purposes
+## Permitted Purposes
 
-Any noncommercial purpose is a permitted purpose.
+A purpose is permitted under these terms only when both of the following are true: the use is not commercial,
+**and** the use is by you personally, as a private individual, and not by, through, for the benefit of, or on
+behalf of any organization — including a company, government body, agency, charity, nonprofit, school,
+university or research institution — even where that organization's own purpose is noncommercial. Use by an
+employee, contractor, officer, or volunteer acting within the scope of their role for any such organization is
+not a permitted purpose under these terms, regardless of whether the organization itself is commercial.
+
+All other use, commercial or not, requires the licensor's prior written permission.
 
 ## Personal Uses
 
-Personal use for research, experiment, and testing for
-the benefit of public knowledge, personal study, private
-entertainment, hobby projects, amateur pursuits, or religious
-observance, without any anticipated commercial application,
-is use for a permitted purpose.
-
-## Noncommercial Organizations
-
-Use by any charitable organization, educational institution,
-public research organization, public safety or health
-organization, environmental protection organization,
-or government institution is use for a permitted purpose
-regardless of the source of funding or obligations resulting
-from the funding.
+Personal use, by you alone and not on behalf of any organization, for research, experiment, and testing for
+the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or
+religious observance, without any anticipated commercial application, is use for a permitted purpose.
 
 ## Fair Use
 
@@ -116,8 +118,9 @@ The **licensor** is the individual or entity offering these
 terms, and the **software** is the software the licensor makes
 available under these terms.
 
-**You** refers to the individual or entity agreeing to these
-terms.
+**You** refers to the individual agreeing to these
+terms. These terms do not grant any license to any organization;
+see Permitted Purposes above.
 
 **Your company** is any legal entity, sole proprietorship,
 or other kind of organization that you work for, plus all
